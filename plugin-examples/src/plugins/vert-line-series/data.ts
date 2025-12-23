@@ -1,8 +1,8 @@
 import { CustomData } from 'lightweight-charts';
 
 /**
- * Lollipop Series Data
+ * VertLine Series Data
  */
-export interface LollipopData extends CustomData {
+export interface VertLineData extends CustomData {
 	value: number;
 }

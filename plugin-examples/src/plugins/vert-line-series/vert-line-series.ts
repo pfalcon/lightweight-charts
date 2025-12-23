@@ -5,17 +5,17 @@ import {
 	WhitespaceData,
 	Time,
 } from 'lightweight-charts';
-import { LollipopSeriesOptions, defaultOptions } from './options';
-import { LollipopSeriesRenderer } from './renderer';
-import { LollipopData } from './data';
+import { VertLineSeriesOptions, defaultOptions } from './options';
+import { VertLineSeriesRenderer } from './renderer';
+import { VertLineData } from './data';
 
-export class LollipopSeries<TData extends LollipopData>
-	implements ICustomSeriesPaneView<Time, TData, LollipopSeriesOptions>
+export class VertLineSeries<TData extends VertLineData>
+	implements ICustomSeriesPaneView<Time, TData, VertLineSeriesOptions>
 {
-	_renderer: LollipopSeriesRenderer<TData>;
+	_renderer: VertLineSeriesRenderer<TData>;
 
 	constructor() {
-		this._renderer = new LollipopSeriesRenderer();
+		this._renderer = new VertLineSeriesRenderer();
 	}
 
 	priceValueBuilder(plotRow: TData): CustomSeriesPricePlotValues {
@@ -27,13 +27,13 @@ export class LollipopSeries<TData extends LollipopData>
 		return (data as Partial<TData>).value === undefined;
 	}
 
-	renderer(): LollipopSeriesRenderer<TData> {
+	renderer(): VertLineSeriesRenderer<TData> {
 		return this._renderer;
 	}
 
 	update(
 		data: PaneRendererCustomData<Time, TData>,
-		options: LollipopSeriesOptions
+		options: VertLineSeriesOptions
 	): void {
 		this._renderer.update(data, options);
 	}

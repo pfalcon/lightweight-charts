@@ -9,23 +9,23 @@ import {
 	PriceToCoordinateConverter,
 	Time,
 } from 'lightweight-charts';
-import { LollipopData } from './data';
-import { LollipopSeriesOptions } from './options';
+import { VertLineData } from './data';
+import { VertLineSeriesOptions } from './options';
 import {
 	positionsBox,
 	positionsLine,
 } from '../../helpers/dimensions/positions';
 
-interface LollipopBarItem {
+interface VertLineBarItem {
 	x: number;
 	y: Coordinate | number;
 }
 
-export class LollipopSeriesRenderer<TData extends LollipopData>
+export class VertLineSeriesRenderer<TData extends VertLineData>
 	implements ICustomSeriesPaneRenderer
 {
 	_data: PaneRendererCustomData<Time, TData> | null = null;
-	_options: LollipopSeriesOptions | null = null;
+	_options: VertLineSeriesOptions | null = null;
 
 	draw(
 		target: CanvasRenderingTarget2D,
@@ -38,7 +38,7 @@ export class LollipopSeriesRenderer<TData extends LollipopData>
 
 	update(
 		data: PaneRendererCustomData<Time, TData>,
-		options: LollipopSeriesOptions
+		options: VertLineSeriesOptions
 	): void {
 		this._data = data;
 		this._options = options;
@@ -57,7 +57,7 @@ export class LollipopSeriesRenderer<TData extends LollipopData>
 			return;
 		}
 		const options = this._options;
-		const bars: LollipopBarItem[] = this._data.bars.map(bar => {
+		const bars: VertLineBarItem[] = this._data.bars.map(bar => {
 			return {
 				x: bar.x,
 				y: priceToCoordinate(bar.originalData.value) ?? 0,

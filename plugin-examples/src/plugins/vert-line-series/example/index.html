@@ -3,16 +3,39 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Lightweight Charts - Lollipop Series Plugin Example</title>
+		<title>Lightweight Charts - VertLine Series Plugin Example</title>
 		<link href="../../../examples-base.css" rel="stylesheet" />
 	</head>
 	<body>
 		<div id="chart"></div>
 		<div id="description">
-			<h1>Lollipop Series</h1>
+			<h1>VertLine Series</h1>
 			<p>
-				Series where the price values are plotted as circular marks with a
-				column towards the baseline value (typically zero).
+				Series which just plot vertical line for time values
+				(price value is effectively ignored). Each line in
+				series is customizable. Comparing to the
+				<tt>vertical-line</tt> primitive (another example
+				plugin), this has following benefits:
+				<ul>
+				<li>You can attach multiple items at once (as normally
+				would be required if using vertical lines to show
+				regular events line earnings releases).</li>
+				<li>No need to track individual items, as would be
+				the case with primitives - all items are in series.</li>
+				<li>Consequently from the above, easy to replace
+				vertical line series switch from one chart to another.</li>
+				<li>Higher performance as items are rendered in loop.</li>
+				</ul>
+				And drawbacks:
+				<ul>
+				<li>Lightweight Charts require time values in series to
+				be monotonically increasing, duplicate values are not
+				allowed and lead to throwing exceptions. So, you'd need
+				to "deduplicate" data (e.g. merge items having the same
+				timestamp, or if using day-level events, convert dates
+				to UTCTimestamp and increment "seconds" for events falling
+				on the same day).
+				</ul>
 			</p>
 		</div>
 		<script type="module" src="./example.ts"></script>

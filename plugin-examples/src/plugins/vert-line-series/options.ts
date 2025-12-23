@@ -3,11 +3,11 @@ import {
 	customSeriesDefaultOptions,
 } from 'lightweight-charts';
 
-export interface LollipopSeriesOptions extends CustomSeriesOptions {
+export interface VertLineSeriesOptions extends CustomSeriesOptions {
 	lineWidth: number;
 }
 
-export const defaultOptions: LollipopSeriesOptions = {
+export const defaultOptions: VertLineSeriesOptions = {
 	...customSeriesDefaultOptions,
 	lineWidth: 2,
 } as const;
