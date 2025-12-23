@@ -3,7 +3,6 @@ import {
 	CanvasRenderingTarget2D,
 } from 'fancy-canvas';
 import {
-	Coordinate,
 	ICustomSeriesPaneRenderer,
 	PaneRendererCustomData,
 	PriceToCoordinateConverter,
@@ -12,14 +11,8 @@ import {
 import { VertLineData } from './data';
 import { VertLineSeriesOptions } from './options';
 import {
-	positionsBox,
 	positionsLine,
 } from '../../helpers/dimensions/positions';
-
-interface VertLineBarItem {
-	x: number;
-	y: Coordinate | number;
-}
 
 export class VertLineSeriesRenderer<TData extends VertLineData>
 	implements ICustomSeriesPaneRenderer
@@ -46,7 +39,7 @@ export class VertLineSeriesRenderer<TData extends VertLineData>
 
 	_drawImpl(
 		renderingScope: BitmapCoordinatesRenderingScope,
-		priceToCoordinate: PriceToCoordinateConverter
+		_priceToCoordinate: PriceToCoordinateConverter
 	): void {
 		if (
 			this._data === null ||
@@ -57,18 +50,10 @@ export class VertLineSeriesRenderer<TData extends VertLineData>
 			return;
 		}
 		const options = this._options;
-		const bars: VertLineBarItem[] = this._data.bars.map(bar => {
-			return {
-				x: bar.x,
-				y: priceToCoordinate(bar.originalData.value) ?? 0,
-			};
-		});
+		const bars = this._data.bars;
 
 		const lineWidth = Math.min(this._options.lineWidth, this._data.barSpacing);
 
-		const barWidth = this._data.barSpacing;
-		const radius = Math.floor(barWidth / 2);
-		const zeroY = priceToCoordinate(0);
 		for (
 			let i = this._data.visibleRange.from;
 			i < this._data.visibleRange.to;
@@ -80,25 +65,13 @@ export class VertLineSeriesRenderer<TData extends VertLineData>
 				renderingScope.horizontalPixelRatio,
 				lineWidth
 			);
-			const yPositionBox = positionsBox(
-				zeroY ?? 0,
-				bar.y,
-				renderingScope.verticalPixelRatio
-			);
 			renderingScope.context.beginPath();
-			renderingScope.context.fillStyle = options.color;
+			renderingScope.context.fillStyle = bar.barColor ?? options.color;
 			renderingScope.context.fillRect(
 				xPosition.position,
-				yPositionBox.position,
-				xPosition.length,
-				yPositionBox.length
-			);
-			renderingScope.context.arc(
-				bar.x * renderingScope.horizontalPixelRatio,
-				bar.y * renderingScope.verticalPixelRatio,
-				radius * renderingScope.horizontalPixelRatio,
 				0,
-				Math.PI * 2
+				xPosition.length,
+				renderingScope.bitmapSize.height
 			);
 			renderingScope.context.fill();
 		}

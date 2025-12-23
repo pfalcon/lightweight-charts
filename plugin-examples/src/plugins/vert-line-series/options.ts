@@ -10,4 +10,7 @@ export interface VertLineSeriesOptions extends CustomSeriesOptions {
 export const defaultOptions: VertLineSeriesOptions = {
 	...customSeriesDefaultOptions,
 	lineWidth: 2,
+	lastValueVisible: false,
+	priceLineVisible: false,
+	baseLineVisible: false,
 } as const;

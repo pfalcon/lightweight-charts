@@ -18,9 +18,9 @@ export class VertLineSeries<TData extends VertLineData>
 		this._renderer = new VertLineSeriesRenderer();
 	}
 
-	priceValueBuilder(plotRow: TData): CustomSeriesPricePlotValues {
-		// zero at the start because it should draw from zero (like a column)
-		return [0, plotRow.value];
+	priceValueBuilder(_plotRow: TData): CustomSeriesPricePlotValues {
+		// No price values
+		return [];
 	}
 
 	isWhitespace(data: TData | WhitespaceData): data is WhitespaceData {
